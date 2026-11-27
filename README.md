@@ -1,16 +1,42 @@
-# React + Vite
+# My Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Nguyen Ngoc Binh — Senior Mobile Solution Developer.
 
-Currently, two official plugins are available:
+**Live site:** https://ngocbinh123.github.io/my-portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Built with React + Vite, deployed free to GitHub Pages via GitHub Actions.
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # start dev server
+npm run build    # production build into dist/
+npm run preview  # preview the production build
+```
 
-## Expanding the ESLint configuration
+## Deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The site is hosted on [GitHub Pages](https://pages.github.com/) — free with any public GitHub repo. Every push to `master` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which:
+
+1. Builds the site with `npm run build`.
+2. Uploads `dist/` as a Pages artifact.
+3. Publishes it to `https://ngocbinh123.github.io/my-portfolio/`.
+
+Pages is auto-enabled by the workflow (`actions/configure-pages` with `enablement: true`), so there's nothing to click in the repo settings.
+
+### Project configuration for Pages
+
+- `vite.config.js` sets `base: '/my-portfolio/'` so built asset URLs match the repo-page path.
+- `src/router.jsx` passes `import.meta.env.BASE_URL` as the React Router `basename`.
+- `public/404.html` + a decoder in `index.html` implement the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) trick so deep links and refreshes resolve correctly on a static host.
+
+## Deploying your own changes
+
+```bash
+git checkout master
+git merge <your-branch>
+git push origin master
+```
+
+Then watch the run at https://github.com/ngocbinh123/my-portfolio/actions. When it goes green, your changes are live.
